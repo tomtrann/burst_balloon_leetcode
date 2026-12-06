@@ -1,19 +1,12 @@
-class Solution(object):
-    def topKFrequent(self, nums, k):
-        hashmap = {}
-
-        for n in nums: 
-            hashmap[n] = hashmap.get(n, 0) + 1
+class Solution:
+    def topKFrequent(self, nums: list[int], k: int) -> list[int]:
+        hashmap = {} 
+        for num in nums: 
+            hashmap[num] = hashmap.get(num, 0) + 1
         
-        maxHeap = []
-
-        for num, freq in hashmap.items(): 
-            maxHeap.append((-freq, num))
-        
-        heapq.heapify(maxHeap)
         res = []
-
-        for i in range(k):
-            freq, num = heapq.heappop(maxHeap)
-            res.append(num)
+        for i in range(k): 
+            maxKey = max(hashmap, key = hashmap.get)  
+            res.append(maxKey) 
+            hashmap.pop(maxKey) 
         return res
