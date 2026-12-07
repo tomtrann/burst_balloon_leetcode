@@ -1,12 +1,12 @@
-class Solution(object):
-    def isPalindrome(self, s):
+class Solution:
+    def isPalindrome(self, s: str) -> bool:
         l = 0
         r = len(s) - 1
 
         while l < r: 
-            while l < r and not self.isAlphanumeric(s[l]):
+            while l < r and not self.isAlpha(s[l]):
                 l += 1
-            while l < r and not self.isAlphanumeric(s[r]):
+            while l < r and not self.isAlpha(s[r]):
                 r -= 1
             if s[l].lower() != s[r].lower():
                 return False
@@ -14,9 +14,12 @@ class Solution(object):
             r -= 1
         return True
 
+    
 
-    def isAlphanumeric(self, c):
-        return (ord("A") <= ord(c) <= ord("Z") or 
-                ord("a") <= ord(c) <= ord("z") or 
-                ord("0") <= ord(c) <= ord("9")) 
+    def isAlpha(self, c): 
+        if (ord('a') <= ord(c) <= ord('z') or
+            ord('A') <= ord(c) <= ord('Z') or
+            ord('0') <= ord(c) <= ord('9')): 
+            return True
+        return False
         
